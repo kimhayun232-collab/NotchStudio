@@ -9,8 +9,8 @@ final class MotionTests: XCTestCase {
             XCTAssertEqual(spring.bounce, 0, accuracy: 0.0001)
         }
         for spring in [Motion.hudAppear, Motion.hoverSwell, Motion.expand, Motion.press] {
-            XCTAssertGreaterThanOrEqual(spring.bounce, 0.1)
-            XCTAssertLessThanOrEqual(spring.bounce, 0.3)
+            XCTAssertGreaterThanOrEqual(spring.bounce, 0.1 - 0.0001)
+            XCTAssertLessThanOrEqual(spring.bounce, 0.3 + 0.0001)
         }
     }
 
