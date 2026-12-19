@@ -21,6 +21,11 @@ let package = Package(
                     "-Xlinker", "\(Context.packageDirectory)/Supporting/Info.plist",
                 ])
             ]
-        )
+        ),
+        .testTarget(
+            name: "NotchStudioTests",
+            dependencies: ["NotchStudio"],
+            path: "Tests/NotchStudioTests"
+        ),
     ]
 )

@@ -113,6 +113,7 @@ Sources/NotchStudio
 ├── Services/       volume (Core Audio), brightness, media key tap
 ├── NowPlaying/     sources for MediaRemote, Music and Spotify
 └── Support/        preferences, permissions, small helpers
+Tests/NotchStudioTests  unit tests (swift test)
 ```
 
 - **The window** is a borderless, transparent `NSPanel` above the menu bar. It ignores
@@ -124,6 +125,14 @@ Sources/NotchStudio
 - **Swipes** are read from trackpad scroll phases. `ScrollTracker` estimates velocity
   from the last ~80 ms, and `SpringDriver` evaluates `Spring.value(target:initialVelocity:time:)`
   every display frame.
+
+### Tests
+
+`swift test` runs unit tests for the parts that don't need a real notch: the spring
+presets and the velocity hand-off, rubber banding, swipe velocity, volume and brightness
+steps, playback time, and the notch shape. GitHub Actions runs them on every push.
+What they can't cover is how it feels on a real MacBook, so reports from real use are
+the most useful contribution right now.
 
 ### Private APIs and their limits
 
